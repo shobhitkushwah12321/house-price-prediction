@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Boston Housing Prediction</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(-45deg,#6a11cb,#2575fc,#00c9ff,#92fe9d);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+
+padding:30px;
+
+}
+
+@keyframes bg{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+.card{
+
+width:850px;
+max-width:100%;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(20px);
+
+border-radius:20px;
+
+padding:35px;
+
+box-shadow:0 20px 50px rgba(0,0,0,.25);
+
+border:1px solid rgba(255,255,255,.3);
+
+}
+
+h1{
+
+text-align:center;
+color:white;
+margin-bottom:30px;
+
+font-size:32px;
+
+}
+
+form{
+
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+
+}
+
+form p{
+
+display:flex;
+flex-direction:column;
+
+}
+
+label{
+
+color:white;
+font-weight:600;
+margin-bottom:8px;
+
+}
+
+input{
+
+padding:12px;
+border:none;
+border-radius:10px;
+
+background:rgba(255,255,255,.85);
+
+font-size:16px;
+
+transition:.3s;
+
+}
+
+input:focus{
+
+outline:none;
+
+transform:scale(1.02);
+
+box-shadow:0 0 15px #00e5ff;
+
+}
+
+.button{
+
+grid-column:1/3;
+
+}
+
+button{
+
+width:100%;
+padding:15px;
+
+border:none;
+border-radius:12px;
+
+font-size:18px;
+font-weight:bold;
+
+cursor:pointer;
+
+background:linear-gradient(90deg,#ff512f,#dd2476);
+
+color:white;
+
+transition:.4s;
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+
+}
+
+.result{
+
+margin-top:30px;
+
+padding:25px;
+
+text-align:center;
+
+background:white;
+
+border-radius:15px;
+
+animation:fade .5s;
+
+}
+
+.result h2{
+
+color:#444;
+
+}
+
+.price{
+
+font-size:40px;
+
+color:#28a745;
+
+margin-top:10px;
+
+font-weight:bold;
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@media(max-width:768px){
+
+form{
+
+grid-template-columns:1fr;
+
+}
+
+.button{
+
+grid-column:1;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🏠 Boston Housing Price Prediction</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<div class="button">
+
+<button type="submit">
+
+Predict House Price
+
+</button>
+
+</div>
+
+</form>
+
+{% if prediction %}
+
+<div class="result">
+
+<h2>Predicted House Price</h2>
+
+<div class="price">
+
+${{ prediction|floatformat:2 }}
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
